@@ -1,103 +1,106 @@
-import Image from "next/image";
+"use client";
+
+import { Box, Container, Typography, Button, Grid, Card, CardContent } from '@mui/material';
+import Link from 'next/link';
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <Box sx={{
+      position: 'relative',
+      overflow: 'hidden',
+    }}>
+      {/* Hero Section */}
+      <Box sx={{
+        pt: { xs: 6, md: 12 },
+        pb: { xs: 6, md: 12 },
+        background: 'linear-gradient(135deg, rgba(26,115,232,0.10) 0%, rgba(26,115,232,0.02) 60%, rgba(251,192,45,0.08) 100%)',
+      }}>
+        <Container maxWidth="lg">
+          <Grid container spacing={6} alignItems="center">
+            <Grid item xs={12} md={7}>
+              <Typography variant="h2" component="h1" fontWeight={800} color="primary.main" sx={{ mb: 2 }}>
+                Mutual Fund Explorer & SIP Calculator
+              </Typography>
+              <Typography variant="h6" color="text.secondary" sx={{ mb: 4, maxWidth: 700 }}>
+                Discover mutual funds and simulate SIP returns using real historical NAV data. Clean, accurate, and beautiful.
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+                <Button component={Link} href="/funds" variant="contained" size="large">
+                  Explore Funds
+                </Button>
+                <Button component={Link} href="/sip-calculator" variant="outlined" size="large" color="primary">
+                  Try SIP Calculator
+                </Button>
+              </Box>
+            </Grid>
+            <Grid item xs={12} md={5}>
+              <Card sx={{ borderRadius: 3 }}>
+                <CardContent>
+                  <Typography variant="subtitle2" color="text.secondary" gutterBottom>
+                    Why choose FundVista
+                  </Typography>
+                  <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+                    Built for clarity and confidence
+                  </Typography>
+                  <Grid container spacing={2}>
+                    <Grid item xs={12} sm={6}>
+                      <Box sx={{ p: 2, bgcolor: 'grey.50', borderRadius: 2 }}>
+                        <Typography variant="subtitle1" fontWeight={700} color="primary.main">Live data</Typography>
+                        <Typography variant="body2" color="text.secondary">Accurate NAV history from trusted APIs.</Typography>
+                      </Box>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Box sx={{ p: 2, bgcolor: 'grey.50', borderRadius: 2 }}>
+                        <Typography variant="subtitle1" fontWeight={700} color="primary.main">Modern UI</Typography>
+                        <Typography variant="body2" color="text.secondary">Clean design, responsive across devices.</Typography>
+                      </Box>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Box sx={{ p: 2, bgcolor: 'grey.50', borderRadius: 2 }}>
+                        <Typography variant="subtitle1" fontWeight={700} color="primary.main">Fast</Typography>
+                        <Typography variant="body2" color="text.secondary">Smart caching for quick results.</Typography>
+                      </Box>
+                    </Grid>
+                    <Grid item xs={12} sm={6}>
+                      <Box sx={{ p: 2, bgcolor: 'grey.50', borderRadius: 2 }}>
+                        <Typography variant="subtitle1" fontWeight={700} color="primary.main">Insightful</Typography>
+                        <Typography variant="body2" color="text.secondary">Charts and returns that make sense.</Typography>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
+          </Grid>
+        </Container>
+      </Box>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      {/* Features Section */}
+      <Container maxWidth="lg" sx={{ py: { xs: 6, md: 10 } }}>
+        <Grid container spacing={3}>
+          {[{
+            title: 'Search & Filter Funds', desc: 'Find schemes by house and category with fast filtering.'
+          },{
+            title: 'NAV History Charts', desc: 'Visualize last-year trends for quick assessment.'
+          },{
+            title: 'SIP Calculator', desc: 'Simulate monthly SIPs with flexible sell dates.'
+          }].map((f) => (
+            <Grid item xs={12} md={4} key={f.title}>
+              <Card>
+                <CardContent>
+                  <Typography variant="h6" fontWeight={700} sx={{ mb: 1 }}>{f.title}</Typography>
+                  <Typography variant="body2" color="text.secondary">{f.desc}</Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+        <Box sx={{ textAlign: 'center', mt: 6 }}>
+          <Button component={Link} href="/funds" size="large" variant="contained">
+            Get Started
+          </Button>
+        </Box>
+      </Container>
+    </Box>
   );
 }
