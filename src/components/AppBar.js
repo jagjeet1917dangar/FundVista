@@ -3,8 +3,13 @@
 
 import { AppBar as MuiAppBar, Toolbar, Typography, Button, Box } from '@mui/material';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function AppBar() {
+  const pathname = usePathname();
+  if (pathname && (pathname.startsWith('/signup') || pathname.startsWith('/signin'))) {
+    return null;
+  }
   return (
     <MuiAppBar position="sticky" elevation={4} sx={{ bgcolor: 'background.paper', borderBottom: '1px solid', borderColor: 'divider' }}>
       <Toolbar sx={{ minHeight: 72 }}>

@@ -1,5 +1,6 @@
 // src/app/layout.js
 import MuiThemeProvider from '@/components/MuiThemeProvider';
+import './globals.css';
 import AppBar from '@/components/AppBar';
 import { Box } from '@mui/material';
 
